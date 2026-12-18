@@ -145,6 +145,39 @@ def mine_block(miner_name, filename=CHAIN_FILE):
     save_chain(data, filename)
     return new_block
 
+#Task 5 Zhanserik Abilgali
+def verify_chain(filename=CHAIN_FILE):
+    data = load_chain(filename)
+    chain = data["chain"]
+
+    if not chain:
+        return False, "Blockchain is empty"
+
+    for i, block in enumerate(chain):
+        header = block["header"]
+        records = block["records"]
+
+        if header["index"] != i:
+            return False, f"Block {i}: wrong index (expected {i}, got {header['index']})"
+
+        if i > 0:
+            prev_block = chain[i - 1]
+            if header["prev_hash"] != prev_block["hash"]:
+                return False, f"Block {i}: wrong previous hash"
+
+        expected_merkle = merkle_root(records)
+        if header["merkle_root"] != expected_merkle:
+            return False, f"Block {i}: wrong Merkle root"
+
+        recalculated_hash = compute_block_hash(header)
+        if block["hash"] != recalculated_hash:
+            return False, f"Block {i}: wrong block hash"
+
+        if i > 0 and not block["hash"].startswith("00"):
+            return False, f"Block {i}: hash does not start with 00"
+
+    return True, "Blockchain is valid"
+
 if __name__ == "__main__":
     print("ab: ", merkle_root(["a", "b"]))
     print("abc:", merkle_root(["a", "b", "c"]))
@@ -162,3 +195,6 @@ if __name__ == "__main__":
     print("Merkle root:", mined["header"]["merkle_root"])
     print("Nonce:", mined["header"]["nonce"])
     print("Hash:", mined["hash"])
+
+    is_valid, msg = verify_chain()
+    print("Verify:", msg)

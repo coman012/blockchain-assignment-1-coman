@@ -58,7 +58,7 @@ def verify_merkle_proof(record, proof, root):
             current_hash = sha256(sibling_hash + current_hash)
     return current_hash == root
 
-#Task 3 and 4 Zhanserik Abilgali
+#Tasks 3 and 4 Zhanserik Abilgali
 import json
 import os
 from datetime import datetime

@@ -58,6 +58,92 @@ def verify_merkle_proof(record, proof, root):
             current_hash = sha256(sibling_hash + current_hash)
     return current_hash == root
 
+#Task 3 and 4 Zhanserik Abilgali
+import json
+import os
+from datetime import datetime
+
+CHAIN_FILE = "chain.json"
+
+
+def compute_block_hash(header):
+    header_str = json.dumps(header, sort_keys=True)
+    return sha256(header_str)
+
+
+def create_genesis_block():
+    records = ["Genesis block: Blockchain assignment 1"]
+    header = {
+        "index": 0,
+        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "prev_hash": "0" * 64,
+        "merkle_root": merkle_root(records),
+        "miner": "system",
+        "nonce": 0,
+    }
+    return {
+        "header": header,
+        "hash": compute_block_hash(header),
+        "records": records,
+    }
+
+
+def load_chain(filename=CHAIN_FILE):
+    if not os.path.exists(filename):
+        data = {
+            "chain": [create_genesis_block()],
+            "pending": [],
+        }
+        save_chain(data, filename)
+        return data
+    with open(filename, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_chain(data, filename=CHAIN_FILE):
+    with open(filename, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+
+
+def add_record(record_text, filename=CHAIN_FILE):
+    data = load_chain(filename)
+    data["pending"].append(record_text)
+    save_chain(data, filename)
+
+
+def mine_block(miner_name, filename=CHAIN_FILE):
+    data = load_chain(filename)
+    reward_record = f"reward -> {miner_name}: 50"
+    records = [reward_record] + data["pending"]
+
+    prev_block = data["chain"][-1]
+    m_root = merkle_root(records)
+
+    nonce = 0
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    while True:
+        header = {
+            "index": len(data["chain"]),
+            "timestamp": timestamp,
+            "prev_hash": prev_block["hash"],
+            "merkle_root": m_root,
+            "miner": miner_name,
+            "nonce": nonce,
+        }
+        block_hash = compute_block_hash(header)
+        if block_hash.startswith("00"):
+            break
+        nonce += 1
+
+    new_block = {
+        "header": header,
+        "hash": block_hash,
+        "records": records,
+    }
+    data["chain"].append(new_block)
+    data["pending"] = []
+    save_chain(data, filename)
+    return new_block
 
 if __name__ == "__main__":
     print("ab: ", merkle_root(["a", "b"]))
@@ -68,3 +154,11 @@ if __name__ == "__main__":
     proof = get_merkle_proof(txs, 1)
     print("Proof valid ('b'):", verify_merkle_proof("b", proof, root))
     print("Proof valid ('x'):", verify_merkle_proof("x", proof, root))
+
+    add_record("Alice -> Bob: 30")
+    mined = mine_block("Miner1")
+    print("Mined block:", mined["header"]["index"])
+    print("Records:", len(mined["records"]))
+    print("Merkle root:", mined["header"]["merkle_root"])
+    print("Nonce:", mined["header"]["nonce"])
+    print("Hash:", mined["hash"])

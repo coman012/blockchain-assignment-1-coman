@@ -64,6 +64,6 @@ if __name__ == "__main__":
 
     txs = ["a", "b", "c"]
     root = merkle_root(txs)
-    proof = get_merkle_proof(txs, 1)  # "b" жазбасы
+    proof = get_merkle_proof(txs, 1)
     print("Proof valid ('b'):", verify_merkle_proof("b", proof, root))
     print("Proof valid ('x'):", verify_merkle_proof("x", proof, root))

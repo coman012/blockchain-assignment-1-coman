@@ -1,3 +1,4 @@
+#Task 2 Zhanserik Abilgali
 from my_hash import sha256
 
 

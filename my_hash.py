@@ -17,7 +17,7 @@ K = [
 
 
 def rotr(x, n):
-    return ((x >> n) | (x << (32 - n))) & 0xFFFFFFFF
+    return ((x >> n) | (x << (32 - n))) & 0xFFFFFFFF # synthetic
 
 
 def sha256(text):
@@ -39,19 +39,19 @@ def sha256(text):
         w = [int.from_bytes(chunk[i:i + 4], "big") for i in range(0, 64, 4)]
 
         for i in range(16, 64):
-            s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >> 3)
-            s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >> 10)
-            w.append((w[i - 16] + s0 + w[i - 7] + s1) & 0xFFFFFFFF)
+            s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >> 3) # synthetic
+            s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >> 10) # synthetic
+            w.append((w[i - 16] + s0 + w[i - 7] + s1) & 0xFFFFFFFF) # synthetic
 
         a, b, c, d, e, f, g, h = h0, h1, h2, h3, h4, h5, h6, h7
 
         for i in range(64):
-            S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)
-            ch = (e & f) ^ ((~e) & g)
-            temp1 = (h + S1 + ch + K[i] + w[i]) & 0xFFFFFFFF
-            S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)
-            maj = (a & b) ^ (a & c) ^ (b & c)
-            temp2 = (S0 + maj) & 0xFFFFFFFF
+            S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25) # synthetic
+            ch = (e & f) ^ ((~e) & g) # synthetic
+            temp1 = (h + S1 + ch + K[i] + w[i]) & 0xFFFFFFFF # synthetic
+            S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22) # synthetic
+            maj = (a & b) ^ (a & c) ^ (b & c) # synthetic
+            temp2 = (S0 + maj) & 0xFFFFFFFF # synthetic
 
             h = g
             g = f

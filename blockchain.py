@@ -1,7 +1,11 @@
-#Task 2 Zhanserik Abilgali
+import json
+import os
+from datetime import datetime
 from my_hash import sha256
 
+CHAIN_FILE = "chain.json"
 
+#Task 2 Zhanserik Abigali
 def merkle_root(records):
     if not records:
         return sha256("")
@@ -10,11 +14,11 @@ def merkle_root(records):
 
     while len(level) > 1:
         if len(level) % 2 == 1:
-            level.append(level[-1])
+            level.append(level[-1]) # synthetic
 
         next_level = []
         for i in range(0, len(level), 2):
-            combined = level[i] + level[i + 1]
+            combined = level[i] + level[i + 1] # synthetic
             next_level.append(sha256(combined))
 
         level = next_level
@@ -35,9 +39,9 @@ def get_merkle_proof(records, index):
             level.append(level[-1])
 
         if idx % 2 == 0:
-            proof.append(("right", level[idx + 1]))
+            proof.append(("right", level[idx + 1])) # synthetic
         else:
-            proof.append(("left", level[idx - 1]))
+            proof.append(("left", level[idx - 1])) # synthetic
 
         next_level = []
         for i in range(0, len(level), 2):
@@ -53,21 +57,14 @@ def verify_merkle_proof(record, proof, root):
     current_hash = sha256(record)
     for position, sibling_hash in proof:
         if position == "right":
-            current_hash = sha256(current_hash + sibling_hash)
+            current_hash = sha256(current_hash + sibling_hash) # synthetic
         else:
-            current_hash = sha256(sibling_hash + current_hash)
+            current_hash = sha256(sibling_hash + current_hash) # synthetic
     return current_hash == root
 
 #Tasks 3 and 4 Zhanserik Abilgali
-import json
-import os
-from datetime import datetime
-
-CHAIN_FILE = "chain.json"
-
-
 def compute_block_hash(header):
-    header_str = json.dumps(header, sort_keys=True)
+    header_str = json.dumps(header, sort_keys=True) # synthetic
     return sha256(header_str)
 
 

@@ -10,20 +10,20 @@ from blockchain import (
 )
 
 
-def print_menu(miner_name, author_name, blocks_count):
-    print("\n=== My Blockchain ===")
-    print(f"Miner: {miner_name}")
-    print(f"author: {author_name}")
-    print(f"file: {CHAIN_FILE}")
-    print("interface: handmade")
-    print(f"blocks: {blocks_count}")
-    print("1. Add a record")
-    print("2. Show waiting records")
-    print("3. Mine")
-    print("4. Verify")
-    print("5. Show blocks and block details")
-    print("6. Check a record with a Merkle proof")
-    print("0. Exit")
+def auto_print_menu(miner_name, author_name, blocks_count): # auto
+    print("\n=== My Blockchain ===") # auto
+    print(f"Miner: {miner_name}") # auto
+    print(f"author: {author_name}") # auto
+    print(f"file: {CHAIN_FILE}") # auto
+    print("interface: automatic")  # auto
+    print(f"blocks: {blocks_count}") # auto
+    print("1. Add a record") # auto
+    print("2. Show waiting records") # auto
+    print("3. Mine") # auto
+    print("4. Verify") # auto
+    print("5. Show blocks and block details") # auto
+    print("6. Check a record with a Merkle proof") # auto
+    print("0. Exit") # auto
 
 
 def main():
@@ -36,7 +36,7 @@ def main():
 
     while True:
         data = load_chain(CHAIN_FILE)
-        print_menu(miner_name, author_name, len(data["chain"]))
+        auto_print_menu(miner_name, author_name, len(data["chain"])) # auto
         choice = input("Choose an option: ").strip()
 
         if choice == "1":
@@ -74,16 +74,16 @@ def main():
             data = load_chain(CHAIN_FILE)
             for b in data["chain"]:
                 h = b["header"]
-                print(f"\n--- Block {h['index']} ---")
-                print(f"  Timestamp:   {h['timestamp']}")
-                print(f"  Miner:       {h['miner']}")
-                print(f"  Prev hash:   {h['prev_hash']}")
-                print(f"  Merkle root: {h['merkle_root']}")
-                print(f"  Nonce:       {h['nonce']}")
-                print(f"  Hash:        {b['hash']}")
-                print("  Records:")
-                for idx, rec in enumerate(b["records"]):
-                    print(f"    [{idx}] {rec}")
+                print(f"\n--- Block {h['index']} ---") # auto
+                print(f"  Timestamp:   {h['timestamp']}") # auto
+                print(f"  Miner:       {h['miner']}") # auto
+                print(f"  Prev hash:   {h['prev_hash']}") # auto
+                print(f"  Merkle root: {h['merkle_root']}") # auto
+                print(f"  Nonce:       {h['nonce']}") # auto
+                print(f"  Hash:        {b['hash']}") # auto
+                print("  Records:") # auto
+                for idx, rec in enumerate(b["records"]): # auto
+                    print(f"    [{idx}] {rec}") # auto
 
         elif choice == "6":
             data = load_chain(CHAIN_FILE)

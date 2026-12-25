@@ -24,7 +24,7 @@ def merkle_root(records):
 
 def get_merkle_proof(records, index):
     if not records or index < 0 or index >= len(records):
-        raise ValueError("Индекс дұрыс емес немесе тізім бос")
+        raise ValueError("Invalid index or the list is empty")
 
     proof = []
     level = [sha256(r) for r in records]
